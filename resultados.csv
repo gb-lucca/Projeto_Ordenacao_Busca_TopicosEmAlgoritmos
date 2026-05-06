@@ -1,0 +1,52 @@
+Tipo;Campo;Algoritmo;N;Comparacoes;Trocas;Verificacoes;Tempo_ms;Encontrado;Posicao;Status
+Ordenacao;ID;Bubble Sort;10000;9999;0;;0.0455;;;OK
+Ordenacao;ID;Merge Sort;10000;69008;133616;;9.0310;;;OK
+Ordenacao;ID;Quick Sort;10000;111032;7953;;0.5803;;;OK
+Ordenacao;ID;Bubble Sort;20000;19999;0;;0.0666;;;OK
+Ordenacao;ID;Merge Sort;20000;148016;287232;;17.0602;;;OK
+Ordenacao;ID;Quick Sort;20000;242057;15905;;1.9911;;;OK
+Ordenacao;ID;Bubble Sort;30000;29999;0;;0.1021;;;OK
+Ordenacao;ID;Merge Sort;30000;227728;447232;;26.1926;;;OK
+Ordenacao;ID;Quick Sort;30000;394106;21809;;2.9988;;;OK
+Ordenacao;ID;Bubble Sort;50000;49999;0;;0.1651;;;OK
+Ordenacao;ID;Merge Sort;50000;401952;784464;;40.4423;;;OK
+Ordenacao;ID;Quick Sort;50000;708203;33617;;3.0153;;;OK
+Ordenacao;ID;Bubble Sort;1000000;999999;0;;3.4635;;;OK
+Ordenacao;ID;Merge Sort;1000000;10066432;19951424;;1021.4278;;;OK
+Ordenacao;ID;Quick Sort;1000000;18131087;737857;;86.3383;;;OK
+Ordenacao;Nome;Bubble Sort;10000;49969349;22569363;;1023.6399;;;OK
+Ordenacao;Nome;Merge Sort;10000;120509;133616;;9.6172;;;OK
+Ordenacao;Nome;Quick Sort;10000;124559;47653;;2.6972;;;OK
+Ordenacao;Nome;Bubble Sort;20000;;;;;;;PULADO
+Ordenacao;Nome;Merge Sort;20000;260933;287232;;19.9657;;;OK
+Ordenacao;Nome;Quick Sort;20000;267005;103161;;5.6985;;;OK
+Ordenacao;Nome;Bubble Sort;30000;;;;;;;PULADO
+Ordenacao;Nome;Merge Sort;30000;405285;447232;;30.1607;;;OK
+Ordenacao;Nome;Quick Sort;30000;429817;159798;;8.9449;;;OK
+Ordenacao;Nome;Bubble Sort;50000;;;;;;;PULADO
+Ordenacao;Nome;Merge Sort;50000;711613;784464;;51.3271;;;OK
+Ordenacao;Nome;Quick Sort;50000;729906;282833;;13.9948;;;OK
+Ordenacao;Nome;Bubble Sort;1000000;;;;;;;PULADO
+Ordenacao;Nome;Merge Sort;1000000;18599599;19951424;;1219.0643;;;OK
+Ordenacao;Nome;Quick Sort;1000000;19694759;6748749;;381.5316;;;OK
+Ordenacao;Valor;Bubble Sort;10000;47674065;23834815;;804.0919;;;OK
+Ordenacao;Valor;Merge Sort;10000;120521;133616;;8.8779;;;OK
+Ordenacao;Valor;Quick Sort;10000;141552;46794;;2.6262;;;OK
+Ordenacao;Valor;Bubble Sort;20000;;;;;;;PULADO
+Ordenacao;Valor;Merge Sort;20000;261173;287232;;22.2025;;;OK
+Ordenacao;Valor;Quick Sort;20000;295541;96819;;5.4588;;;OK
+Ordenacao;Valor;Bubble Sort;30000;;;;;;;PULADO
+Ordenacao;Valor;Merge Sort;30000;408683;447232;;39.7934;;;OK
+Ordenacao;Valor;Quick Sort;30000;472875;150763;;9.3197;;;OK
+Ordenacao;Valor;Bubble Sort;50000;;;;;;;PULADO
+Ordenacao;Valor;Merge Sort;50000;718743;784464;;61.9179;;;OK
+Ordenacao;Valor;Quick Sort;50000;786646;263893;;15.1922;;;OK
+Ordenacao;Valor;Bubble Sort;1000000;;;;;;;PULADO
+Ordenacao;Valor;Merge Sort;1000000;18673953;19951424;;1322.0127;;;OK
+Ordenacao;Valor;Quick Sort;1000000;19995031;6707542;;326.7049;;;OK
+Busca;ID;Seq (nao ord.);1000000;;;1;0.0003;Sim;0;OK
+Busca;ID;Binaria (ord.);1000000;;;19;0.0011;Sim;0;OK
+Busca;ID;Seq (nao ord.);1000000;;;500001;2.2713;Sim;500000;OK
+Busca;ID;Binaria (ord.);1000000;;;19;0.0010;Sim;500000;OK
+Busca;ID;Seq (nao ord.);1000000;;;1000000;4.8525;Sim;999999;OK
+Busca;ID;Binaria (ord.);1000000;;;20;0.0007;Sim;999999;OK

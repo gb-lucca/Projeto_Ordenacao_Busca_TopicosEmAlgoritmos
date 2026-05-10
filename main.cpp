@@ -143,6 +143,12 @@ static void exportarResultados(const std::vector<Metricas>& ordenacao,
     }
 
     for (const auto& m : busca) {
+        // Extrai tipo de caso da busca do nome do algoritmo
+        std::string tipoCaso = "";
+        if (m.nomeAlgoritmo.find("Melhor") != std::string::npos) tipoCaso = "Melhor";
+        else if (m.nomeAlgoritmo.find("Medio") != std::string::npos) tipoCaso = "Medio";
+        else if (m.nomeAlgoritmo.find("Pior") != std::string::npos) tipoCaso = "Pior";
+
         arq << "Busca" << ";"
             << "ID" << ";"
             << escaparCSV(m.nomeAlgoritmo) << ";"
@@ -153,7 +159,7 @@ static void exportarResultados(const std::vector<Metricas>& ordenacao,
             << std::fixed << std::setprecision(4) << m.tempoMs << ";"
             << (m.encontrado ? "Sim" : "Nao") << ";"
             << m.posicao << ";"
-            << "OK\n";
+            << tipoCaso << "\n";
     }
 
     std::cout << "\n[INFO] Resultados exportados para: resultados.csv\n";
@@ -174,7 +180,9 @@ static std::vector<Metricas> bateriaOrdenacao(const std::vector<Registro>& dados
             continue;
         }
 
-        // ── Bubble Sort ──────────────────────────────────────────────────────
+        std::cout << "\n[TESTE] Subconjunto de " << tam << " registros:\n";
+
+        // Bubble Sort
         if (campo == "ID" || tam <= LIMITE_BUBBLE_GERAL) {
             std::vector<Registro> copia(dadosBase.begin(), dadosBase.begin() + tam);
             Metricas m;
@@ -201,7 +209,7 @@ static std::vector<Metricas> bateriaOrdenacao(const std::vector<Registro>& dados
             historico.push_back(m);
         }
 
-        // ── Merge Sort ───────────────────────────────────────────────────────
+        // Merge Sort
         {
             std::vector<Registro> copia(dadosBase.begin(), dadosBase.begin() + tam);
             Metricas m;
@@ -212,7 +220,7 @@ static std::vector<Metricas> bateriaOrdenacao(const std::vector<Registro>& dados
             historico.push_back(m);
         }
 
-        // ── Quick Sort ───────────────────────────────────────────────────────
+        // Quick Sort
         {
             std::vector<Registro> copia(dadosBase.begin(), dadosBase.begin() + tam);
             Metricas m;
@@ -250,15 +258,15 @@ static std::vector<Metricas> bateriaBusca(const std::vector<Registro>& dadosBase
     Metricas mOrd;
     quickSort(ordenado, cmp, mOrd);
 
-    struct Caso { std::string desc; long long id; };
+    struct Caso { std::string desc; long long id; std::string tipo; };
     std::vector<Caso> casos = {
-        {"Melhor caso (id=" + std::to_string(idMelhor) + ")", idMelhor},
-        {"Caso medio  (id=" + std::to_string(idMedio)  + ")", idMedio},
-        {"Pior caso   (id=" + std::to_string(idPior)   + ")", idPior}
+        {"Melhor caso (primeiro elemento)", idMelhor, "Melhor"},
+        {"Caso medio  (elemento do meio)", idMedio, "Medio"},
+        {"Pior caso   (ultimo elemento)", idPior, "Pior"}
     };
 
     for (const auto& c : casos) {
-        std::cout << "\n--- Alvo: " << c.desc << " ---\n";
+        std::cout << "\n--- " << c.tipo << " caso de busca: " << c.desc << " ---\n";
         cabecalhoBusca();
 
         // Busca Sequencial (dados NAO ordenados)
@@ -269,7 +277,7 @@ static std::vector<Metricas> bateriaBusca(const std::vector<Registro>& dadosBase
             buscaSequencial(bloco,
                             [alvo](const Registro& r){ return r.id == alvo; },
                             m);
-            m.nomeAlgoritmo = "Seq (nao ord.)";
+            m.nomeAlgoritmo = "Seq (nao ord.) - " + c.tipo;
             imprimirBusca(m);
             historico.push_back(m);
         }
@@ -286,7 +294,7 @@ static std::vector<Metricas> bateriaBusca(const std::vector<Registro>& dadosBase
                              return 0;
                          },
                          m);
-            m.nomeAlgoritmo = "Binaria (ord.)";
+            m.nomeAlgoritmo = "Binaria (ord.) - " + c.tipo;
             imprimirBusca(m);
             historico.push_back(m);
         }
@@ -303,11 +311,11 @@ static void menu(const std::vector<Registro>& dados) {
                   << std::string(50, '=') << "\n"
                   << "  MENU PRINCIPAL\n"
                   << std::string(50, '-') << "\n"
-                  << "  [1] Bateria completa de testes\n"
+                  << "  [1] Bateria completa de testes (todos os subconjuntos e métricas exportadas)\n"
                   << "  [2] Ordenar por ID\n"
                   << "  [3] Ordenar por Nome\n"
                   << "  [4] Ordenar por Valor\n"
-                  << "  [5] Testes de Busca\n"
+                  << "  [5] Testes de Busca (melhor/médio/pior caso)\n"
                   << "  [6] Ver amostra do dataset\n"
                   << "  [0] Sair\n"
                   << std::string(50, '=') << "\n"
@@ -317,6 +325,7 @@ static void menu(const std::vector<Registro>& dados) {
 
         switch (opcao) {
             case 1: {
+                std::cout << "\n[INFO] Rodando bateria completa de testes em todos os subconjuntos...\n";
                 auto mOrd  = bateriaOrdenacao(dados, compPorId, "ID");
                 auto mNome = bateriaOrdenacao(dados, compPorNome, "Nome");
                 auto mValor = bateriaOrdenacao(dados, compPorValor, "Valor");
@@ -326,15 +335,18 @@ static void menu(const std::vector<Registro>& dados) {
 
                 auto mBusc = bateriaBusca(dados, compPorId);
                 exportarResultados(mOrd, mBusc);
+                std::cout << "\n[INFO] Bateria completa finalizada. Resultados prontos para análise e gráficos.\n";
                 break;
             }
             case 2: bateriaOrdenacao(dados, compPorId,    "ID");    break;
             case 3: bateriaOrdenacao(dados, compPorNome,  "Nome");  break;
             case 4: bateriaOrdenacao(dados, compPorValor, "Valor"); break;
             case 5: {
+                std::cout << "\n[INFO] Testando buscas nos casos melhor, médio e pior...\n";
                 auto mBusc = bateriaBusca(dados, compPorId);
                 std::vector<Metricas> vazio;
                 exportarResultados(vazio, mBusc);
+                std::cout << "\n[INFO] Resultados de busca exportados para análise detalhada.\n";
                 break;
             }
             case 6: imprimirAmostra(dados, 10); break;

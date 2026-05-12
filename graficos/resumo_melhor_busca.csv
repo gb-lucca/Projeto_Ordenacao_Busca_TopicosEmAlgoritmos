@@ -1,0 +1,16 @@
+N;Caso;Algoritmo;Verificacoes;Tempo_ms;Encontrado
+10000.0;Medio;Busca Binaria;13.0;0.0003;Sim
+10000.0;Melhor;Busca Sequencial;1.0;0.0003;Sim
+10000.0;Pior;Busca Binaria;14.0;0.0004;Nao
+1000000.0;Medio;Busca Binaria;19.0;0.0011;Sim
+1000000.0;Melhor;Busca Sequencial;1.0;0.0002;Sim
+1000000.0;Pior;Busca Binaria;20.0;0.0013;Nao
+20000.0;Medio;Busca Binaria;14.0;0.0003;Sim
+20000.0;Melhor;Busca Sequencial;1.0;0.0002;Sim
+20000.0;Pior;Busca Binaria;15.0;0.0003;Nao
+30000.0;Medio;Busca Binaria;14.0;0.0007;Sim
+30000.0;Melhor;Busca Sequencial;1.0;0.0002;Sim
+30000.0;Pior;Busca Binaria;15.0;0.0004;Nao
+50000.0;Medio;Busca Binaria;15.0;0.0005;Sim
+50000.0;Melhor;Busca Sequencial;1.0;0.0002;Sim
+50000.0;Pior;Busca Binaria;16.0;0.0004;Nao

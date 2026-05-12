@@ -3,6 +3,7 @@
 #   make          compila o projeto
 #   make run      executa com dados aleatorios/default
 #   make csv      executa usando MICRODADOS_ENEM_2019.csv
+#   make graficos gera os SVGs a partir de resultados.csv
 #   make clean    remove arquivos gerados
 #   make rebuild  limpa e compila novamente
 
@@ -18,7 +19,7 @@ SRC := main.cpp \
 
 OBJ := $(SRC:.cpp=.o)
 
-.PHONY: all run csv clean rebuild
+.PHONY: all run csv graficos clean rebuild
 
 all: $(TARGET)
 
@@ -33,6 +34,9 @@ run: $(TARGET)
 
 csv: $(TARGET)
 	.\$(TARGET) MICRODADOS_ENEM_2019.csv
+
+graficos:
+	python graficos.py
 
 clean:
 	-del /Q $(subst /,\,$(OBJ)) $(TARGET) resultados.csv 2>nul

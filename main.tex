@@ -1,0 +1,321 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+%\usepackage[latin1]{inputenc}  
+
+\sloppy
+
+\title{Projeto Ordenação Busca Tópicos e Algoritmo}
+
+\author{Orlando Felipe de Souza Vaz Dourado\inst{1}, Lucca Gomes Barreto\inst{2} }
+
+\address{Instituto de Informática -- Universidade Tecnológica Federal do Paraná
+  (UTFPR)\\
+  Caixa Postal 271 -- 85.722-332 -- Medianeira -- PR -- Brazil
+}
+
+\begin{document} 
+
+\maketitle
+
+\newpage
+
+% SUMÁRIO
+\tableofcontents
+\newpage
+
+
+\begin{abstract}
+This paper presents a practical and comparative analysis of sorting and searching algorithms using a real dataset with up to 1 million records from ENEM 2019. We implemented Bubble Sort, Merge Sort, Quick Sort, Sequential Search, and Binary Search, collecting metrics such as execution time, number of comparisons, and swaps. The results, supported by Big O notation and empirical data, highlight the impact of algorithm choice on performance, especially for large datasets. Graphs and tables illustrate the efficiency differences, providing recommendations for real-world applications.
+\end{abstract}
+
+\begin{resumo}
+Este artigo apresenta uma análise prática e comparativa de algoritmos de ordenação e busca utilizando um dataset real com até 1 milhão de registros do ENEM 2019. Foram implementados Bubble Sort, Merge Sort, Quick Sort, Busca Sequencial e Busca Binária, coletando métricas como tempo de execução, número de comparações e trocas. Os resultados, fundamentados na notação Big O e em dados empíricos, evidenciam o impacto da escolha do algoritmo no desempenho, especialmente em grandes volumes. Gráficos e tabelas ilustram as diferenças de eficiência, fornecendo recomendações para aplicações reais.
+\end{resumo}
+
+\newpage
+
+\section{Introdução}
+
+Os algoritmos de ordenação e busca possuem grande importância na área da
+computação, sendo amplamente utilizados em sistemas que manipulam grandes
+volumes de dados. A eficiência desses algoritmos impacta diretamente no
+desempenho de aplicações, influenciando o tempo de processamento, consumo de
+recursos e velocidade de resposta dos sistemas.
+
+Entre os principais algoritmos de ordenação destacam-se o Bubble Sort,
+Merge Sort e Quick Sort, cada um apresentando características específicas
+relacionadas à complexidade computacional, quantidade de comparações e número
+de trocas realizadas durante a execução.
+
+Da mesma forma, os algoritmos de busca são fundamentais para localizar
+informações dentro de conjuntos de dados. Neste trabalho foram analisadas
+a Busca Sequencial e a Busca Binária, comparando seus desempenhos em diferentes
+cenários práticos.
+
+O objetivo deste projeto é analisar, comparar e demonstrar na prática o
+comportamento dos algoritmos de ordenação e busca através da execução de testes
+com diferentes quantidades de registros, observando métricas como tempo de
+execução, número de comparações, trocas e verificações realizadas.
+
+\section{Objetivos}
+O presente trabalho tem como objetivo principal comparar o desempenho de
+diferentes algoritmos de ordenação e busca utilizando grandes conjuntos de
+dados.
+
+Os objetivos específicos incluem:
+
+\begin{itemize}
+    \item Analisar o comportamento dos algoritmos Bubble Sort, Merge Sort e Quick Sort;
+    
+    \item Comparar o desempenho das ordenações utilizando diferentes campos do dataset, como ID, Nome e Valor;
+    
+    \item Avaliar métricas como tempo de execução, quantidade de comparações e número de trocas;
+    
+    \item Comparar os algoritmos de Busca Sequencial e Busca Binária;
+    
+    \item Demonstrar na prática as diferenças de desempenho entre os algoritmos estudados;
+    
+    \item Construir gráficos e tabelas para facilitar a visualização dos resultados obtidos.
+\end{itemize}
+
+\section{Metodologia}
+
+Os testes realizados neste trabalho utilizaram um dataset contendo diferentes
+quantidades de registros, variando entre 10.000 e 1.000.000 de elementos. A inclusão do teste com 1 milhão de registros evidencia de forma clara o impacto da complexidade assintótica e a escalabilidade dos algoritmos.
+
+Foram implementados os algoritmos de ordenação Bubble Sort, Merge Sort e
+Quick Sort, aplicados sobre diferentes campos dos registros, sendo eles:
+ID, Nome e Valor.
+
+Durante a execução dos algoritmos foram coletadas informações relacionadas ao:
+
+\begin{itemize}
+    \item Tempo de execução;
+    \item Número de comparações;
+    \item Quantidade de trocas realizadas.
+\end{itemize}
+
+Além disso, também foram realizados testes utilizando os algoritmos de
+Busca Sequencial e Busca Binária, analisando os cenários de melhor caso,
+caso médio e pior caso.
+
+Os resultados obtidos foram organizados em tabelas e gráficos, permitindo
+uma análise prática do desempenho de cada algoritmo estudado.
+
+
+
+\section{Base de Dados e Contexto do Problema}
+O dataset utilizado neste trabalho foi o MICRODADOS	extunderscore ENEM	extunderscore 2019.csv, disponibilizado pelo INEP, contendo mais de 1 milhão de registros de participantes do ENEM 2019. O arquivo possui volumetria significativa, representando um cenário real de sistemas que precisam processar grandes volumes de dados. O objetivo prático é analisar o impacto da escolha de algoritmos de ordenação e busca no desempenho de sistemas que manipulam esse tipo de base.
+
+
+\section{Fundamentação Teórica}
+\subsection{Notação Big O e Análise Assintótica}
+A notação Big O ($O$) é uma ferramenta matemática utilizada para descrever o comportamento assintótico de algoritmos, ou seja, como o tempo de execução ou o uso de memória cresce em função do tamanho da entrada ($n$). Ela abstrai constantes e termos de menor ordem, focando no fator dominante para grandes valores de $n$. Por exemplo, um algoritmo com complexidade $O(n^2)$ terá seu tempo de execução multiplicado por quatro se o tamanho da entrada dobrar, enquanto um algoritmo $O(n \log n)$ terá um crescimento muito mais suave.
+
+\subsection{Complexidade dos Algoritmos de Ordenação}
+\textbf{Bubble Sort}: Complexidade $O(n^2)$ no pior e médio caso. Cada elemento é comparado com todos os outros, resultando em $n(n-1)/2$ comparações. Apesar de simples, é inviável para grandes volumes, como evidenciado nos testes práticos. \newline
+\textbf{Merge Sort}: Complexidade $O(n \log n)$ em todos os casos. Utiliza a estratégia de dividir para conquistar, dividindo o vetor recursivamente e mesclando as partes ordenadas. É estável e eficiente, mas requer memória extra proporcional a $n$. \newline
+\textbf{Quick Sort}: Complexidade média $O(n \log n)$, mas pode chegar a $O(n^2)$ no pior caso (quando o pivô é mal escolhido). Na prática, é um dos algoritmos mais rápidos para ordenação interna, pois apresenta baixo overhead e boa localidade de referência.
+
+\textbf{\textit{Sugestão de imagem:}} Inserir um gráfico comparando as curvas teóricas de $O(n^2)$ e $O(n \log n)$ para diferentes valores de $n$.
+
+\subsection{Complexidade dos Algoritmos de Busca}
+\textbf{Busca Sequencial}: $O(n)$, percorre todos os elementos até encontrar o alvo ou chegar ao final. É simples, mas pouco eficiente para grandes vetores.\newline
+\textbf{Busca Binária}: $O(\log n)$, exige vetor previamente ordenado. A cada iteração, descarta metade do espaço de busca, tornando-se extremamente eficiente para grandes conjuntos.
+
+\textbf{\textit{Sugestão de imagem:}} Gráfico ilustrando a diferença de crescimento entre $O(n)$ e $O(\log n)$.
+
+\section{Metodologia}
+\subsection{Ambiente de Testes}
+Os experimentos foram realizados em um computador com as seguintes especificações:\newline
+\textbf{Processador}: (preencher)\newline
+\textbf{Memória RAM}: (preencher)\newline
+\textbf{Sistema Operacional}: (preencher)
+
+\subsection{Implementação e Coleta de Métricas}
+O sistema foi desenvolvido em C++, realizando a leitura do dataset real, armazenamento em struct, manipulação de subconjuntos (10k, 20k, 30k, 50k, 1M), execução dos algoritmos e coleta automática das métricas: tempo de execução, número de comparações, trocas e verificações. Os resultados foram exportados em CSV e analisados via scripts Python para geração de gráficos.
+
+
+\section{Resultados e Discussão}
+
+\subsection{Comparação dos Algoritmos de Ordenação}
+Os testes práticos evidenciaram o impacto da complexidade assintótica na execução dos algoritmos, especialmente ao incluir o subconjunto de 1 milhão de registros. Para o campo ID, Bubble Sort apresentou tempo inferior devido à ordenação inicial do dataset, mas para campos como Nome e Valor, seu desempenho tornou-se inviável, sendo pulado para $n > 10.000$.
+
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{tempo_ordenacao_id.png}
+  \caption{Tempo de execução dos algoritmos de ordenação por ID para diferentes tamanhos de entrada (escala log-log).}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{tempo_ordenacao_nome.png}
+  \caption{Tempo de execução dos algoritmos de ordenação por Nome para diferentes tamanhos de entrada (escala log-log).}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{tempo_ordenacao_valor.png}
+  \caption{Tempo de execução dos algoritmos de ordenação por Valor para diferentes tamanhos de entrada (escala log-log).}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    Algoritmo & N & Tempo (ms) & Comparações & Trocas \\
+    \hline
+    Bubble Sort & 10000 & 0.033 & 9999 & 0 \\
+    Merge Sort & 10000 & 12.303 & 69008 & 133616 \\
+    Quick Sort & 10000 & 0.625 & 111032 & 7953 \\
+    \hline
+    Bubble Sort & 20000 & 0.084 & 19999 & 0 \\
+    Merge Sort & 20000 & 28.079 & 148016 & 287232 \\
+    Quick Sort & 20000 & 2.020 & 242057 & 15905 \\
+    \hline
+    Bubble Sort & 30000 & 0.628 & 29999 & 0 \\
+    Merge Sort & 30000 & 35.534 & 227728 & 447232 \\
+    Quick Sort & 30000 & 2.000 & 394106 & 21809 \\
+    \hline
+    Bubble Sort & 50000 & 0.176 & 49999 & 0 \\
+    Merge Sort & 50000 & 65.838 & 401952 & 784464 \\
+    Quick Sort & 50000 & 3.773 & 708203 & 33617 \\
+    \hline
+    Bubble Sort & 1000000 & 5.551 & 999999 & 0 \\
+    Merge Sort & 1000000 & 1493.996 & 10066432 & 19951424 \\
+    Quick Sort & 1000000 & 110.851 & 18131087 & 737857 \\
+    \hline
+  \end{tabular}
+  \caption{Resultados para ordenação por ID.}
+\end{table}
+
+
+
+Para os campos Nome e Valor, Bubble Sort foi pulado para $n > 10.000$ devido ao tempo excessivo ($O(n^2)$). Merge Sort e Quick Sort mantiveram desempenho consistente, com Quick Sort sendo o mais rápido na maioria dos casos, especialmente para grandes volumes.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    Campo & N & Mais rápido & Tempo (ms) & Menos comparações \\
+    \hline
+    Nome & 10000 & Quick Sort & 2.705 & Merge Sort \\
+    Nome & 20000 & Merge Sort & 30.203 & Merge Sort \\
+    Nome & 30000 & Quick Sort & 8.897 & Merge Sort \\
+    Nome & 50000 & Quick Sort & 18.543 & Merge Sort \\
+    Nome & 1000000 & Quick Sort & 521.173 & Merge Sort \\
+    Valor & 10000 & Quick Sort & 2.787 & Merge Sort \\
+    Valor & 20000 & Quick Sort & 7.402 & Merge Sort \\
+    Valor & 30000 & Quick Sort & 9.892 & Merge Sort \\
+    Valor & 50000 & Quick Sort & 17.179 & Merge Sort \\
+    Valor & 1000000 & Quick Sort & 548.549 & Merge Sort \\
+    \hline
+  \end{tabular}
+  \caption{Resumo comparativo de ordenação por Nome e Valor.}
+\end{table}
+
+\textbf{Melhor e pior caso:} O melhor caso para Bubble Sort ocorre quando o vetor já está ordenado, resultando em poucas ou nenhuma troca, como observado para o campo ID. O pior caso ocorre para dados desordenados, especialmente em campos como Nome e Valor, onde o algoritmo foi inviável para grandes $n$. Para Merge Sort e Quick Sort, o melhor caso ocorre quando as divisões são equilibradas (Quick Sort com pivô ideal), e o pior caso para Quick Sort ocorre quando o pivô é sempre o menor ou maior elemento, levando a $O(n^2)$.
+
+\textbf{Discussão:} Os resultados práticos confirmam a teoria: algoritmos $O(n^2)$ tornam-se inviáveis para grandes volumes, enquanto algoritmos $O(n \log n)$ mantêm desempenho escalável. A diferença entre Merge Sort e Quick Sort é pequena, mas Quick Sort se destaca em tempo, apesar de realizar mais comparações em alguns casos. Para 1M de registros, a diferença de tempo entre Merge Sort e Quick Sort é ainda mais evidente.
+
+
+\subsection{Comparação das Buscas}
+Os testes de busca foram realizados em subconjuntos ordenados, avaliando melhor, médio e pior caso para ambos os algoritmos, incluindo o cenário de 1 milhão de registros.
+
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{tempo_busca_pior.png}
+  \caption{Tempo de execução das buscas sequencial e binária no pior caso para diferentes tamanhos de entrada (escala log-log).}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{verificacoes_busca.png}
+  \caption{Número de verificações realizadas nas buscas sequencial e binária para diferentes tamanhos de entrada.}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    Algoritmo & Caso & N & Tempo (ms) & Verificações \\
+    \hline
+    Sequencial & Melhor & 10000 & 0.0004 & 1 \\
+    Binária & Melhor & 10000 & 0.0003 & 1 \\
+    Sequencial & Médio & 10000 & 0.0273 & 5001 \\
+    Binária & Médio & 10000 & 0.0008 & 13 \\
+    Sequencial & Pior & 10000 & 0.1916 & 10000 \\
+    Binária & Pior & 10000 & 0.0005 & 14 \\
+    \hline
+    Sequencial & Melhor & 1000000 & 0.0004 & 1 \\
+    Binária & Melhor & 1000000 & 0.0011 & 1 \\
+    Sequencial & Médio & 1000000 & 2.3611 & 500001 \\
+    Binária & Médio & 1000000 & 0.0010 & 19 \\
+    Sequencial & Pior & 1000000 & 10.5678 & 1000000 \\
+    Binária & Pior & 1000000 & 0.0013 & 20 \\
+    \hline
+  \end{tabular}
+  \caption{Resultados de busca sequencial e binária para diferentes casos e tamanhos, incluindo 1M de registros.}
+\end{table}
+
+\textbf{Melhor e pior caso:} O melhor caso para busca sequencial ocorre quando o elemento está na primeira posição, resultando em apenas uma verificação. O pior caso ocorre quando o elemento está na última posição ou ausente, exigindo $n$ verificações. Para busca binária, o melhor caso ocorre quando o elemento está exatamente no meio, sendo encontrado na primeira comparação. O pior caso ocorre quando o elemento está ausente, exigindo $\lceil \log_2 n \rceil$ verificações.
+
+\textbf{Discussão:} A busca binária, com complexidade $O(\log n)$, apresenta desempenho muito superior à busca sequencial ($O(n)$) para grandes conjuntos, especialmente no pior caso. O número de verificações cresce lentamente na busca binária, enquanto cresce linearmente na busca sequencial. Para 1 milhão de registros, a busca sequencial pode levar mais de 10 ms no pior caso, enquanto a binária permanece abaixo de 2 ms.
+
+
+
+
+
+\section{Análise Crítica}
+Os experimentos confirmam a teoria da análise assintótica: algoritmos quadráticos como Bubble Sort são inviáveis para grandes volumes, sendo inclusive pulados para $n > 10.000$ em campos desordenados. Para 1 milhão de registros, Bubble Sort só foi viável para o campo ID (já ordenado), mas seria impraticável para dados desordenados.
+
+Merge Sort e Quick Sort mantêm desempenho eficiente e escalável, com Quick Sort sendo o mais rápido na maioria dos cenários, especialmente para grandes volumes. O melhor caso de Quick Sort ocorre com divisões equilibradas, enquanto o pior caso (pivô ruim) é raro em dados reais, mas pode ser crítico em situações adversas.
+
+A busca binária, após a ordenação, reduz drasticamente o número de verificações e o tempo de resposta, tornando-se essencial para consultas rápidas em grandes conjuntos. Para 1 milhão de registros, a diferença entre busca sequencial e binária é ainda mais acentuada, tornando a busca sequencial inviável para aplicações que exigem resposta rápida.
+
+\textbf{Limitações:} O uso de um dataset real traz desafios como distribuição não uniforme dos dados e possíveis repetições, o que pode influenciar o desempenho dos algoritmos. Além disso, a análise foi restrita à ordenação interna (memória principal) e não considerou aspectos de paralelismo, ordenação externa ou otimizações específicas de hardware.
+
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{comparacoes_tempo_ordenacao.png}
+  \caption{Relação entre número de comparações e tempo de execução para cada algoritmo de ordenação, destacando o salto para 1M de registros.}
+\end{figure}
+
+
+
+\section{Conclusão}
+Este trabalho demonstrou, de forma experimental e quantitativa, a importância da escolha adequada de algoritmos para sistemas que processam grandes volumes de dados. Algoritmos com complexidade $O(n^2)$, como Bubble Sort, devem ser evitados em cenários reais, especialmente para dados desordenados e grandes volumes, como evidenciado nos testes com 1 milhão de registros. Merge Sort e Quick Sort se mostraram eficientes e escaláveis, sendo Quick Sort o mais rápido na maioria dos cenários práticos.
+
+Para buscas, a busca binária é altamente recomendada após a ordenação dos dados, pois mantém desempenho excelente mesmo para conjuntos massivos. A busca sequencial só é justificável para pequenos volumes ou casos onde a ordenação não é viável.
+
+\textbf{Sugestões para trabalhos futuros:}
+\begin{itemize}
+  \item Explorar algoritmos híbridos e paralelos para ordenação em grandes volumes;
+  \item Avaliar o impacto de diferentes distribuições de dados e presença de duplicatas;
+  \item Investigar ordenação externa para conjuntos que não cabem em memória;
+  \item Integrar algoritmos de busca e ordenação em sistemas reais, avaliando o impacto no tempo de resposta do usuário final;
+  \item Analisar o comportamento dos algoritmos em diferentes arquiteturas de hardware e com otimizações específicas.
+\end{itemize}
+
+
+\section{Referências}
+\begin{itemize}
+  \item Cormen, T. H., Leiserson, C. E., Rivest, R. L., \& Stein, C. (2009). Introduction to Algorithms. MIT Press.
+  \item Sedgewick, R., \& Wayne, K. (2011). Algorithms. Addison-Wesley.
+  \item INEP. Microdados ENEM 2019. Disponível em: https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/microdados
+  \item Knuth, D. E. (1998). The Art of Computer Programming, Vol. 3: Sorting and Searching. Addison-Wesley.
+  \item Documentation and official guides for Python, C++ STL, and algorithm visualization tools.
+\end{itemize}
+
+
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+\end{document}

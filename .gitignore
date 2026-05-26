@@ -1,8 +1,17 @@
-﻿# Dados e resultados
+# Bases de dados grandes
 MICRODADOS_ENEM_2019.csv
-resultados.csv
+MICRODADOS*.csv
+microdados*.csv
 
-# Imagens e graficos
+# Resultados, logs e pacotes gerados
+resultados.csv
+execucao_bateria.txt
+*.log
+*.zip
+*.7z
+*.rar
+
+# Imagens exportadas manualmente
 *.png
 *.jpg
 *.jpeg
@@ -10,7 +19,6 @@ resultados.csv
 
 # Arquivos LaTeX gerados
 *.aux
-*.log
 *.out
 *.toc
 *.bbl
@@ -25,6 +33,12 @@ resultados.csv
 *.dll
 *.so
 *.jar
+
+# Pastas de IDE e cache local
+.idea/
+.vscode/
+__pycache__/
+.pytest_cache/
 
 # Backups e caches
 *~
